@@ -1,15 +1,15 @@
-using System.Collections.Generic;
+п»їusing System.Collections.Generic;
 using UnityEngine;
 
 public class WeaponManager : MonoBehaviour
 {
     [Header("Player Weapons (objects on player)")]
-    public List<GunWithTracer> playerWeapons = new List<GunWithTracer>(); // 7 слотов
+    public List<GunWithTracer> playerWeapons = new List<GunWithTracer>(); // 7 СЃР»РѕС‚РѕРІ
     public int maxSlots = 7;
 
     [Header("Runtime")]
-    public int currentWeaponIndex = -1;   // -1 = ничего / руки
-    public HashSet<int> ownedWeaponIDs = new HashSet<int>(); // для быстрого поиска одинаковых
+    public int currentWeaponIndex = -1;   // -1 = РЅРёС‡РµРіРѕ / СЂСѓРєРё
+    public HashSet<int> ownedWeaponIDs = new HashSet<int>(); // РґР»СЏ Р±С‹СЃС‚СЂРѕРіРѕ РїРѕРёСЃРєР° РѕРґРёРЅР°РєРѕРІС‹С…
 
     [Header("UI Sync")]
     public WeaponWheelController weaponWheel;
@@ -22,14 +22,14 @@ public class WeaponManager : MonoBehaviour
     public Animator anim;
     private void Start()
     {
-        // выключаем все оружия при старте
+        // РІС‹РєР»СЋС‡Р°РµРј РІСЃРµ РѕСЂСѓР¶РёСЏ РїСЂРё СЃС‚Р°СЂС‚Рµ
         foreach (var w in playerWeapons)
             if (w != null) w.gameObject.SetActive(false);
     }
 
     public void Update()
     {
-        // выбор оружия через колесо
+        // РІС‹Р±РѕСЂ РѕСЂСѓР¶РёСЏ С‡РµСЂРµР· РєРѕР»РµСЃРѕ
         if (Input.GetKey(KeyCode.Tab))
         {
 
@@ -38,7 +38,7 @@ public class WeaponManager : MonoBehaviour
 
         }
 
-        // дроп оружия
+        // РґСЂРѕРї РѕСЂСѓР¶РёСЏ
         if (Input.GetKeyDown(KeyCode.Q))
         {
             anim.SetBool("DropWeapon", true);
@@ -51,15 +51,15 @@ public class WeaponManager : MonoBehaviour
     
 
     // ----------------------------
-    // ПОДБОР ОРУЖИЯ
+    // РџРћР”Р‘РћР  РћР РЈР–РРЇ
     // ----------------------------
     public bool TryPickupWeapon(int id)
     {
-        // 1. превышение слотов
+        // 1. РїСЂРµРІС‹С€РµРЅРёРµ СЃР»РѕС‚РѕРІ
         if (ownedWeaponIDs.Count >= maxSlots)
             return false;
 
-        // 2. нельзя брать одинаковое оружие
+        // 2. РЅРµР»СЊР·СЏ Р±СЂР°С‚СЊ РѕРґРёРЅР°РєРѕРІРѕРµ РѕСЂСѓР¶РёРµ
         if (ownedWeaponIDs.Contains(id))
         {
             
@@ -71,7 +71,7 @@ public class WeaponManager : MonoBehaviour
        
 
 
-        // 3. ищем оружие в списке playerWeapons
+        // 3. РёС‰РµРј РѕСЂСѓР¶РёРµ РІ СЃРїРёСЃРєРµ playerWeapons
         foreach (var w in playerWeapons)
         {
             if (w != null && w.GunID == id)
@@ -86,17 +86,17 @@ public class WeaponManager : MonoBehaviour
     }
 
     // ----------------------------
-    // ВКЛЮЧЕНИЕ ОРУЖИЯ ПО ID
+    // Р’РљР›Р®Р§Р•РќРР• РћР РЈР–РРЇ РџРћ ID
     // ----------------------------
     public void SelectWeaponByID(int id)
     {
         if (!ownedWeaponIDs.Contains(id)) return;
 
-        // выключаем все
+        // РІС‹РєР»СЋС‡Р°РµРј РІСЃРµ
         foreach (var w in playerWeapons)
             if (w != null) w.gameObject.SetActive(false);
 
-        // включаем нужное оружие
+        // РІРєР»СЋС‡Р°РµРј РЅСѓР¶РЅРѕРµ РѕСЂСѓР¶РёРµ
         for (int i = 0; i < playerWeapons.Count; i++)
         {
             if (playerWeapons[i] != null && playerWeapons[i].GunID == id)
@@ -118,7 +118,7 @@ public class WeaponManager : MonoBehaviour
 
 
     // ----------------------------
-    // ДРОП ОРУЖИЯ
+    // Р”Р РћРџ РћР РЈР–РРЇ
     // ----------------------------
     public void DropCurrentWeapon()
     {
@@ -127,11 +127,11 @@ public class WeaponManager : MonoBehaviour
         var w = playerWeapons[currentWeaponIndex];
        // playerWeapons[currentWeaponIndex].inHands = false;
 
-        // спавн префаба дропа
+        // СЃРїР°РІРЅ РїСЂРµС„Р°Р±Р° РґСЂРѕРїР°
         GameObject drop = Instantiate(w.dropPrefab, transform.position + transform.forward, Quaternion.identity);
         drop.GetComponent<DropWeapon>().GunID = w.GunID;
 
-        // убираем из списка
+        // СѓР±РёСЂР°РµРј РёР· СЃРїРёСЃРєР°
         ownedWeaponIDs.Remove(w.GunID);
         w.gameObject.SetActive(false);
 
@@ -141,6 +141,27 @@ public class WeaponManager : MonoBehaviour
        
 
     }
+    // РџСѓС€РєР° СЃР»РѕРјР°Р»Р°СЃСЊ: СѓР±СЂР°С‚СЊ РёР· РёРЅРІРµРЅС‚Р°СЂСЏ Р±РµР· РґСЂРѕРїР° РЅР° Р·РµРјР»СЋ.
+    public void BreakWeapon(GunWithTracer gun)
+    {
+        ownedWeaponIDs.Remove(gun.GunID);
+        gun.gameObject.SetActive(false);
+
+        int idx = playerWeapons.IndexOf(gun);
+        if (idx == currentWeaponIndex) currentWeaponIndex = -1;
+
+        var shop = WeaponShopManager.Instance;
+        if (shop != null && shop.currentWeapon != null && shop.currentWeapon.gun == gun)
+        {
+            shop.currentWeapon.gameObject.SetActive(false);
+            shop.currentWeapon = null;
+        }
+
+        if (anim != null) anim.SetBool("UpPistol", false);
+        if (weaponWheel != null && weaponWheel.selectedItem != null) weaponWheel.selectedItem.sprite = weaponWheel.noImage;
+        RefreshWeaponWheel();
+    }
+
     public void RefreshWeaponWheel()
     {
         foreach (var button in wheelButtons)

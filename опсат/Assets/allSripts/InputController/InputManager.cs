@@ -11,7 +11,6 @@ public class InputManager : MonoBehaviour
     private bool _uiLeftHeld, _uiRightHeld;
     private bool _uiUpDown, _uiDownDown;
     private bool _pauseDown;
-    private bool _rollDown;
 
     void Awake()
     {
@@ -36,7 +35,6 @@ public class InputManager : MonoBehaviour
         _actions.Player.UIDown.performed += _ => _uiDownDown = true;
 
         _actions.Player.Pause.performed += _ => _pauseDown = true;
-        _actions.Player.Roll.performed += _ => _rollDown = true;
 
     }
 
@@ -48,9 +46,7 @@ public class InputManager : MonoBehaviour
         _uiLeftDown = _uiRightDown = _uiConfirmDown = _uiBackDown = false;
         _uiUpDown = _uiDownDown = false;
         _pauseDown = false;
-        _rollDown = false;
     }
-    public bool Roll => _rollDown;
     public bool Pause => _pauseDown;
     public Vector2 Move => _actions.Player.Move.ReadValue<Vector2>();
     public bool SprintHeld => _actions.Player.Dash.IsPressed();

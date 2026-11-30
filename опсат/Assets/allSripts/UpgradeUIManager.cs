@@ -1,56 +1,60 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.UI;
 
 public class UpgradeUIManager : MonoBehaviour
 {
     public static UpgradeUIManager Instance;
 
-    [Header("Корневой объект")]
+    [Header("РљРѕСЂРЅРµРІРѕР№ РѕР±СЉРµРєС‚")]
     public GameObject rootPanel;
 
-    [Header("Панели типов оружия")]
+    [Header("РџР°РЅРµР»Рё С‚РёРїРѕРІ РѕСЂСѓР¶РёСЏ")]
     public GameObject gunPanel;
     public GameObject meleePanel;
     public GameObject magicPanel;
 
-    [Header("Подсветки вкладок")]
+    [Header("РџРѕРґСЃРІРµС‚РєРё РІРєР»Р°РґРѕРє")]
     public GameObject gunTabHighlight;
     public GameObject meleeTabHighlight;
     public GameObject magicTabHighlight;
 
-    [Header("Скрипты")]
+    [Header("РЎРєСЂРёРїС‚С‹")]
     public UpgradeGun upgradeGun;
     public UpgradeMeleeWeapon upgradeMelee;
     public MagicWeaponUpgrade upgradeMagic;
     public PauseManager pause;
 
-    [Header("Gun — кнопки")]
+    [Header("Gun вЂ” РєРЅРѕРїРєРё")]
     public Button gunDamageBtn;
     public Button gunFireBtn;
     public Button gunMagazBtn;
     public Button gunTochBtn;
     public Button gunRangeBtn;
+    public Button gunJamBtn;
+    public Button gunDurabilityBtn;
 
-    [Header("Gun — подсветки")]
+    [Header("Gun вЂ” РїРѕРґСЃРІРµС‚РєРё")]
     public GameObject gunDamageBg;
     public GameObject gunFireBg;
     public GameObject gunMagazBg;
     public GameObject gunTochBg;
     public GameObject gunRangeBg;
+    public GameObject gunJamBg;
+    public GameObject gunDurabilityBg;
 
-    [Header("Melee — кнопки")]
+    [Header("Melee вЂ” РєРЅРѕРїРєРё")]
     public Button meleeDamageBtn;
     public Button meleeAttacksBtn;
     public Button meleeRangeBtn;
     public Button meleeX2Btn;
 
-    [Header("Melee — подсветки")]
+    [Header("Melee вЂ” РїРѕРґСЃРІРµС‚РєРё")]
     public GameObject meleeDamageBg;
     public GameObject meleeAttacksBg;
     public GameObject meleeRangeBg;
     public GameObject meleeX2Bg;
 
-    // внутреннее состояние
+    // РІРЅСѓС‚СЂРµРЅРЅРµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ
     private int currentPanel = 0; // 0=Gun 1=Melee 2=Magic
     private int currentBtn = 0;
     private bool isOpen = false;
@@ -63,7 +67,7 @@ public class UpgradeUIManager : MonoBehaviour
         if (rootPanel != null) rootPanel.SetActive(false);
     }
 
-    // ??? Открытие / Закрытие ??????????????????????????????????????
+    // ??? РћС‚РєСЂС‹С‚РёРµ / Р—Р°РєСЂС‹С‚РёРµ ??????????????????????????????????????
 
     public void Open()
     {
@@ -91,7 +95,7 @@ public class UpgradeUIManager : MonoBehaviour
     {
         if (!isOpen) return;
 
-        // Листаем панели — A/D или D-Pad Left/Right
+        // Р›РёСЃС‚Р°РµРј РїР°РЅРµР»Рё вЂ” A/D РёР»Рё D-Pad Left/Right
         if (InputManager.Instance.UILeft)
         {
             currentPanel = (currentPanel - 1 + 3) % 3;
@@ -109,7 +113,7 @@ public class UpgradeUIManager : MonoBehaviour
             UpdateButtonHighlight();
         }
 
-        // Листаем кнопки — W/S или D-Pad Up/Down
+        // Р›РёСЃС‚Р°РµРј РєРЅРѕРїРєРё вЂ” W/S РёР»Рё D-Pad Up/Down
         int btnCount = GetButtonCount();
         if (btnCount > 0)
         {
@@ -124,19 +128,19 @@ public class UpgradeUIManager : MonoBehaviour
                 UpdateButtonHighlight();
             }
 
-            // Покупка — E или A геймпад
+            // РџРѕРєСѓРїРєР° вЂ” E РёР»Рё A РіРµР№РјРїР°Рґ
             if (InputManager.Instance.UIConfirm)
             {
                 TryBuy();
             }
         }
 
-        // Закрыть — Z или B
+        // Р—Р°РєСЂС‹С‚СЊ вЂ” Z РёР»Рё B
         if (InputManager.Instance.UIBack)
             Close();
     }
 
-    // ??? Панели ???????????????????????????????????????????????????
+    // ??? РџР°РЅРµР»Рё ???????????????????????????????????????????????????
 
     void ShowPanel(int index)
     {
@@ -148,7 +152,7 @@ public class UpgradeUIManager : MonoBehaviour
         else if (index == 1) upgradeMelee.RefreshUI();
     }
 
-    // ??? Покупка ??????????????????????????????????????????????????
+    // ??? РџРѕРєСѓРїРєР° ??????????????????????????????????????????????????
 
     void TryBuy()
     {
@@ -161,6 +165,8 @@ public class UpgradeUIManager : MonoBehaviour
                 case 2: if (gunMagazBtn.interactable) { upgradeGun.Magaz(); upgradeGun.RefreshUI(); } break;
                 case 3: if (gunTochBtn.interactable) { upgradeGun.Toch(); upgradeGun.RefreshUI(); } break;
                 case 4: if (gunRangeBtn.interactable) { upgradeGun.Range(); upgradeGun.RefreshUI(); } break;
+                case 5: if (gunJamBtn && gunJamBtn.interactable) { upgradeGun.Jam(); upgradeGun.RefreshUI(); } break;
+                case 6: if (gunDurabilityBtn && gunDurabilityBtn.interactable) { upgradeGun.Durability(); upgradeGun.RefreshUI(); } break;
             }
         }
         else if (currentPanel == 1)
@@ -175,7 +181,7 @@ public class UpgradeUIManager : MonoBehaviour
         }
     }
 
-    // ??? Подсветки ????????????????????????????????????????????????
+    // ??? РџРѕРґСЃРІРµС‚РєРё ????????????????????????????????????????????????
 
     void UpdateTabHighlights()
     {
@@ -186,7 +192,7 @@ public class UpgradeUIManager : MonoBehaviour
 
     void UpdateButtonHighlight()
     {
-        // Сначала гасим все
+        // РЎРЅР°С‡Р°Р»Р° РіР°СЃРёРј РІСЃРµ
         ClearButtonHighlights();
 
         if (currentPanel == 0)
@@ -198,6 +204,8 @@ public class UpgradeUIManager : MonoBehaviour
                 case 2: if (gunMagazBg) gunMagazBg.SetActive(true); break;
                 case 3: if (gunTochBg) gunTochBg.SetActive(true); break;
                 case 4: if (gunRangeBg) gunRangeBg.SetActive(true); break;
+                case 5: if (gunJamBg) gunJamBg.SetActive(true); break;
+                case 6: if (gunDurabilityBg) gunDurabilityBg.SetActive(true); break;
             }
         }
         else if (currentPanel == 1)
@@ -219,6 +227,8 @@ public class UpgradeUIManager : MonoBehaviour
         if (gunMagazBg) gunMagazBg.SetActive(false);
         if (gunTochBg) gunTochBg.SetActive(false);
         if (gunRangeBg) gunRangeBg.SetActive(false);
+        if (gunJamBg) gunJamBg.SetActive(false);
+        if (gunDurabilityBg) gunDurabilityBg.SetActive(false);
 
         if (meleeDamageBg) meleeDamageBg.SetActive(false);
         if (meleeAttacksBg) meleeAttacksBg.SetActive(false);
@@ -236,8 +246,8 @@ public class UpgradeUIManager : MonoBehaviour
 
     int GetButtonCount()
     {
-        if (currentPanel == 0) return 5; // gun: damage, fire, magaz, toch, range
+        if (currentPanel == 0) return gunDurabilityBtn ? 7 : 5; // gun: damage, fire, magaz, toch, range, jam, durability
         if (currentPanel == 1) return 4; // melee: damage, attacks, range, x2
-        return 0;                         // magic пока без кнопок
+        return 0;                         // magic РїРѕРєР° Р±РµР· РєРЅРѕРїРѕРє
     }
 }

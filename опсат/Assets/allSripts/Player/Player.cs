@@ -77,7 +77,6 @@ public class Player : MonoBehaviour
     public bool isGrounded;
 
     private Animator anim;
-    private PlayerRoll rollScript;
 
     private bool wasGrounded;
     private bool wasJumping;
@@ -92,7 +91,6 @@ public class Player : MonoBehaviour
 
     void Awake()
     {
-        rollScript = GetComponent<PlayerRoll>();
         anim = GetComponentInChildren<Animator>();
 
         if (_rb == null)
@@ -170,13 +168,6 @@ public class Player : MonoBehaviour
     {
         if (_rb == null)
             return;
-
-        // Во время переката полностью отдаём управление PlayerRoll.
-        if (rollScript != null &&
-            (rollScript.IsRolling || rollScript.IsRecovering))
-        {
-            return;
-        }
 
         Vector3 moveDirection = GetCameraRelativeDirection();
 
@@ -475,12 +466,6 @@ public class Player : MonoBehaviour
             return;
 
         _jumpPressed = false;
-
-        if (rollScript != null &&
-            (rollScript.IsRolling || rollScript.IsRecovering))
-        {
-            return;
-        }
 
         if (coyoteTimeCounter <= 0f)
             return;
